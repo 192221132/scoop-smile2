@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavours | Velvet Scoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">Velvet<span>Scoop</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="flavours.html" class="nav-link active">Flavours</a>
+        <a href="party-packs.html" class="nav-link">Party Packs</a>
+        <a href="custom-sundae.html" class="nav-link">Sundae Lab</a>
+        <a href="catering.html" class="nav-link">Catering</a>
+        <a href="our-story.html" class="nav-link">Story</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+916369656715" class="nav-phone">📞 +91 63696 56715</a>
+        <button type="button" class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Full Flavour Menu</h2>
+          <p>Filter by Classics, Fruity Sorbets, and Indian Specials.</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" onclick="loadFlavours('all', this)">All</button>
+          <button type="button" class="filter-btn" onclick="loadFlavours('classic', this)">Classics</button>
+          <button type="button" class="filter-btn" onclick="loadFlavours('fruity', this)">Fruity</button>
+          <button type="button" class="filter-btn" onclick="loadFlavours('indian', this)">Indian Specials</button>
+        </div>
+        <div class="card-grid" id="flavourMenuGrid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo footer-logo">Velvet<span>Scoop</span></h3>
+        <p>Handcrafted small-batch ice creams made fresh daily in Poonamallee.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="flavours.html">Flavours</a></li>
+          <li><a href="party-packs.html">Party Packs</a></li>
+          <li><a href="custom-sundae.html">Sundae Lab</a></li>
+          <li><a href="catering.html">Live Catering</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <p><a href="https://maps.google.com/?q=3/94,+Mahalakshmi+Nagar,+Poonamallee,+Thiruvallur+District+600056" target="_blank" rel="noopener">📍 3/94, Mahalakshmi Nagar, Poonamallee, Thiruvallur District - 600056</a></p>
+        <p><a href="tel:+916369656715">📞 +91 63696 56715</a></p>
+        <p><a href="https://wa.me/916369656715" target="_blank" rel="noopener">💬 WhatsApp: +91 63696 56715</a></p>
+        <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=leonexintern504%40gmail.com&su=Velvet%20Scoop%20Query" target="_blank" rel="noopener">✉️ leonexintern504@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Velvet Scoop Ice Cream Parlour. All rights reserved.</div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <input type="text" id="checkoutName" placeholder="Your Name (optional)" class="cart-input" />
+      <input type="tel" id="checkoutPhone" placeholder="Phone Number (optional)" class="cart-input" />
+      <div class="cart-channel-row">
+        <button type="button" class="btn btn-whatsapp btn-sm" onclick="orderViaWhatsApp()">💬 Order via WhatsApp</button>
+        <button type="button" class="btn btn-gmail btn-sm" onclick="orderViaGmail()">✉️ Order via Gmail</button>
+      </div>
+      <button type="button" class="btn btn-primary full-width" onclick="placeOrderToDB()">Place Order</button>
+    </div>
+  </aside>
+
+  <div class="floating-actions">
+    <a href="tel:+916369656715" class="fab fab-call" title="Call Us">📞</a>
+    <a href="https://wa.me/916369656715?text=Hi%20Velvet%20Scoop!%20I%20want%20to%20order%20ice%20cream." target="_blank" rel="noopener" class="fab fab-wa" title="WhatsApp Us">💬</a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leonexintern504%40gmail.com&su=Velvet%20Scoop%20Query" target="_blank" rel="noopener" class="fab fab-gmail" title="Gmail Us">✉️</a>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="static/js/app.js"></script>
+</body>
+</html>

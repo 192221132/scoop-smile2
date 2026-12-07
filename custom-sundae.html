@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sundae Lab | Velvet Scoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo">Velvet<span>Scoop</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="flavours.html" class="nav-link">Flavours</a>
+        <a href="party-packs.html" class="nav-link">Party Packs</a>
+        <a href="custom-sundae.html" class="nav-link active">Sundae Lab</a>
+        <a href="catering.html" class="nav-link">Catering</a>
+        <a href="our-story.html" class="nav-link">Story</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+916369656715" class="nav-phone">📞 +91 63696 56715</a>
+        <button type="button" class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge">✨ Unique Experience</span>
+          <h2>The Sundae &amp; Waffle Lab</h2>
+          <p>Design your own custom sundae in 4 steps and add it straight to your cart.</p>
+        </div>
+        <div class="sundae-grid">
+          <div class="sundae-steps">
+            <div class="step-box">
+              <h3>1. Choose Your Base</h3>
+              <div class="option-chips" data-group="base">
+                <button type="button" class="chip active" data-price="60" data-img="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=700&q=80" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Belgian Waffle</span>
+                  <span class="chip-price">+₹60</span>
+                </button>
+                <button type="button" class="chip" data-price="50" data-img="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Warm Brownie</span>
+                  <span class="chip-price">+₹50</span>
+                </button>
+                <button type="button" class="chip" data-price="30" data-img="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=700&q=80" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Waffle Bowl</span>
+                  <span class="chip-price">+₹30</span>
+                </button>
+              </div>
+            </div>
+            <div class="step-box">
+              <h3>2. Pick Your Scoop</h3>
+              <div class="option-chips" data-group="scoop">
+                <button type="button" class="chip active" data-price="120" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Belgian Chocolate</span>
+                  <span class="chip-price">+₹120</span>
+                </button>
+                <button type="button" class="chip" data-price="110" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Madagascar Vanilla</span>
+                  <span class="chip-price">+₹110</span>
+                </button>
+                <button type="button" class="chip" data-price="130" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Royal Kesar Pista</span>
+                  <span class="chip-price">+₹130</span>
+                </button>
+                <button type="button" class="chip" data-price="125" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Madras Filter Kaapi</span>
+                  <span class="chip-price">+₹125</span>
+                </button>
+              </div>
+            </div>
+            <div class="step-box">
+              <h3>3. Drizzle Sauce</h3>
+              <div class="option-chips" data-group="sauce">
+                <button type="button" class="chip active" data-price="30" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Hot Fudge</span>
+                  <span class="chip-price">+₹30</span>
+                </button>
+                <button type="button" class="chip" data-price="30" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Salted Caramel</span>
+                  <span class="chip-price">+₹30</span>
+                </button>
+                <button type="button" class="chip" data-price="35" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Berry Compote</span>
+                  <span class="chip-price">+₹35</span>
+                </button>
+              </div>
+            </div>
+            <div class="step-box">
+              <h3>4. Crunch Topping</h3>
+              <div class="option-chips" data-group="topping">
+                <button type="button" class="chip active" data-price="25" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Roasted Almonds</span>
+                  <span class="chip-price">+₹25</span>
+                </button>
+                <button type="button" class="chip" data-price="20" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Choco Chips</span>
+                  <span class="chip-price">+₹20</span>
+                </button>
+                <button type="button" class="chip" data-price="30" onclick="selectSundaeOption(this)">
+                  <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80" alt="" />
+                  <span class="chip-title">Lotus Biscoff Crumb</span>
+                  <span class="chip-price">+₹30</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="party-summary">
+            <img id="sundaePreviewImg" src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=700&q=80" alt="Your Custom Sundae" class="sundae-preview-img" />
+            <h3>Your Custom Creation</h3>
+            <p id="sundaePreviewText" style="margin: 12px 0; color: var(--muted); font-size: 0.92rem;"></p>
+            <div class="box-price"><span>Total Price</span><strong id="sundaePrice">₹235</strong></div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn btn-primary full-width" onclick="addCustomSundaeToCart()">Add Sundae to Cart</button>
+              <button type="button" class="btn btn-whatsapp full-width" onclick="orderSundaeViaWhatsApp()">💬 Order on WhatsApp</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo footer-logo">Velvet<span>Scoop</span></h3>
+        <p>Handcrafted small-batch ice creams made fresh daily in Poonamallee.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="flavours.html">Flavours</a></li>
+          <li><a href="party-packs.html">Party Packs</a></li>
+          <li><a href="custom-sundae.html">Sundae Lab</a></li>
+          <li><a href="catering.html">Live Catering</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach Us</h4>
+        <p><a href="https://maps.google.com/?q=3/94,+Mahalakshmi+Nagar,+Poonamallee,+Thiruvallur+District+600056" target="_blank" rel="noopener">📍 3/94, Mahalakshmi Nagar, Poonamallee, Thiruvallur District - 600056</a></p>
+        <p><a href="tel:+916369656715">📞 +91 63696 56715</a></p>
+        <p><a href="https://wa.me/916369656715" target="_blank" rel="noopener">💬 WhatsApp: +91 63696 56715</a></p>
+        <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=leonexintern504%40gmail.com&su=Velvet%20Scoop%20Query" target="_blank" rel="noopener">✉️ leonexintern504@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Velvet Scoop Ice Cream Parlour. All rights reserved.</div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <input type="text" id="checkoutName" placeholder="Your Name (optional)" class="cart-input" />
+      <input type="tel" id="checkoutPhone" placeholder="Phone Number (optional)" class="cart-input" />
+      <div class="cart-channel-row">
+        <button type="button" class="btn btn-whatsapp btn-sm" onclick="orderViaWhatsApp()">💬 Order via WhatsApp</button>
+        <button type="button" class="btn btn-gmail btn-sm" onclick="orderViaGmail()">✉️ Order via Gmail</button>
+      </div>
+      <button type="button" class="btn btn-primary full-width" onclick="placeOrderToDB()">Place Order</button>
+    </div>
+  </aside>
+
+  <div class="floating-actions">
+    <a href="tel:+916369656715" class="fab fab-call" title="Call Us">📞</a>
+    <a href="https://wa.me/916369656715?text=Hi%20Velvet%20Scoop!%20I%20want%20to%20order%20ice%20cream." target="_blank" rel="noopener" class="fab fab-wa" title="WhatsApp Us">💬</a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leonexintern504%40gmail.com&su=Velvet%20Scoop%20Query" target="_blank" rel="noopener" class="fab fab-gmail" title="Gmail Us">✉️</a>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="static/js/app.js"></script>
+</body>
+</html>

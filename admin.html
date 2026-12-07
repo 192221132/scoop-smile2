@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard - Velvet Scoop</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Georgia', serif; background: #FFF9E8; margin: 0; padding: 0; color: #2D1B0E; }
+.login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-box { background: #fff; border: 1px solid #F0E2C8; border-radius: 20px; padding: 34px 28px; width: min(400px, 95%); text-align: center; box-shadow: 0 12px 32px rgba(62,39,35,0.08); }
+.login-box h1 { margin: 0 0 6px; font-size: 28px; color: #3E2723; }
+.login-box h1 span { color: #A4133C; }
+.login-box p { color: #7A6A5A; font-family: sans-serif; font-size: 14px; margin-bottom: 20px; }
+.login-box input { width: 100%; padding: 12px 14px; border: 1px solid #E5D3B3; border-radius: 10px; font-size: 16px; margin-bottom: 12px; text-align: center; letter-spacing: 3px; }
+.login-box button { width: 100%; background: #A4133C; color: #fff; border: none; padding: 12px; border-radius: 25px; font-size: 15px; font-weight: bold; cursor: pointer; }
+.login-hint { font-size: 12px; color: #8D7B6B; margin-top: 12px; font-family: sans-serif; }
+.login-err { color: #D93025; font-family: sans-serif; font-size: 13px; margin-bottom: 10px; display: none; }
+
+.header { background: #FFF9E8; padding: 25px 30px; border-bottom: 1px solid #F0E2C8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.header h1 { margin: 0; font-size: 26px; color: #3E2723; }
+.header h1 span { color: #A4133C; }
+.header p { margin: 5px 0 0; color: #7A6A5A; font-size: 14px; }
+.header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.header-btn { background: #A4133C; color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; border: none; cursor: pointer; }
+.header-btn.secondary { background: #3E2723; }
+.header-btn.outline { background: #fff; color: #3E2723; border: 1px solid #D8C5A5; }
+.cards { display: flex; gap: 20px; padding: 25px 30px; flex-wrap: wrap; }
+.card { background: white; padding: 22px; border-radius: 16px; flex: 1; min-width: 180px; border: 1px solid #F0E2C8; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.card h2 { margin: 0; font-size: 32px; color: #3E2723; font-family: sans-serif; }
+.card p { margin: 5px 0 0; color: #8D7B6B; font-family: sans-serif; font-size: 13px; }
+.table-box { background: white; margin: 0 30px 30px; padding: 22px; border-radius: 16px; border: 1px solid #F0E2C8; overflow-x: auto; }
+.table-box h3 { margin: 0 0 15px; color: #3E2723; font-size: 20px; }
+table { width: 100%; border-collapse: collapse; font-family: sans-serif; }
+th { background: #FFF2D9; color: #3E2723; padding: 13px; text-align: left; font-size: 13px; }
+td { padding: 13px; border-bottom: 1px solid #F5EBD3; font-size: 14px; }
+tr:hover td { background: #FFF9E8; }
+.badge { background: #E6F7ED; color: #1A8A4A; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+.badge-ch { background: #FFF0F5; color: #A4133C; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-block; }
+.reply-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-link { padding: 5px 10px; border-radius: 14px; font-size: 12px; font-weight: bold; text-decoration: none; color: #fff; display: inline-block; }
+.mini-wa { background: #25D366; }
+.mini-gm { background: #D93025; }
+</style>
+</head>
+<body>
+
+<div id="adminLoginScreen" class="login-screen">
+  <form class="login-box" onsubmit="unlockAdmin(event)">
+    <h1>Velvet<span>Scoop</span></h1>
+    <p>Admin-Only Parlour Dashboard • Restricted Access</p>
+    <div id="loginErr" class="login-err">Incorrect Admin PIN. Enter 2026.</div>
+    <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" required />
+    <button type="submit">Unlock Admin Dashboard</button>
+    <div class="login-hint">Admin PIN: <strong>2026</strong></div>
+  </form>
+</div>
+
+<div id="adminDashboardWrap" style="display:none;">
+  <div class="header">
+    <div>
+      <h1>Velvet<span>Scoop</span> - Admin</h1>
+      <p>scoop &amp; smile | Poonamallee Velvet Scoop</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="header-btn outline" onclick="renderAdminDashboard()">🔄 Refresh</button>
+      <button type="button" class="header-btn secondary" onclick="resetDemoData()">Restore DB Records</button>
+      <button type="button" class="header-btn outline" onclick="lockAdmin()">🔒 Lock</button>
+      <a href="index.html" class="header-btn">View Website</a>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h2 id="statOrders">0</h2><p>Total Orders</p></div>
+    <div class="card"><h2 id="statRevenue">₹ 0</h2><p>Total Revenue</p></div>
+    <div class="card"><h2 id="statEnquiries">0</h2><p>Total Enquiries</p></div>
+    <div class="card"><h2 id="statBookings">0</h2><p>Catering Bookings</p></div>
+  </div>
+
+  <div class="table-box">
+    <h3>📩 Contact Enquiries - Recent</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th><th>Source</th><th>Date</th><th>Reply</th></tr></thead>
+      <tbody id="enquiriesBody"></tbody>
+    </table>
+  </div>
+
+  <div class="table-box">
+    <h3>🛒 Orders - Recent</h3>
+    <table>
+      <thead><tr><th>Order Code</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Payment</th><th>Source</th><th>Reply</th></tr></thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <div class="table-box">
+    <h3>🎉 Catering Bookings</h3>
+    <table>
+      <thead><tr><th>Name</th><th>Phone</th><th>Event</th><th>Date</th><th>Guests</th><th>Package</th><th>Source</th><th>Reply</th></tr></thead>
+      <tbody id="bookingsBody"></tbody>
+    </table>
+  </div>
+
+  <p style="text-align:center; color:#A99A8A; font-size:13px; padding-bottom:30px; font-family:sans-serif;">Velvet Scoop © 2026 | Creamy Scoops, Crafted Fresh Every Day</p>
+</div>
+
+<script>
+  const ADMIN_PIN = "2026";
+  const PHONE_NUMBER = "916369656715";
+  const EMAIL_ADDRESS = "leonexintern504@gmail.com";
+
+  const DEFAULT_ORDERS = [
+  {
+    "order_code": "VS892358",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Belgian Chocolate + Hot Fudge + Roasted Almonds (x1)",
+    "total_amount": 235,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:18:44"
+  },
+  {
+    "order_code": "VS950228",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Belgian Chocolate + Hot Fudge + Roasted Almonds (x1)",
+    "total_amount": 235,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:18:43"
+  },
+  {
+    "order_code": "VS947313",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Belgian Chocolate + Hot Fudge + Roasted Almonds (x1)",
+    "total_amount": 235,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:18:41"
+  },
+  {
+    "order_code": "VS495403",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Belgian Chocolate + Hot Fudge + Roasted Almonds (x1)",
+    "total_amount": 235,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:18:38"
+  },
+  {
+    "order_code": "VS621524",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Belgian Chocolate + Hot Fudge + Roasted Almonds (x1)",
+    "total_amount": 235,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:18:26"
+  },
+  {
+    "order_code": "VS322377",
+    "customer_name": "AKASH",
+    "customer_phone": "9876543210",
+    "items_display": "Custom Sundae: Belgian Waffle + Madras Filter Kaapi + Salted Caramel + Lotus Biscoff Crumb (x1)",
+    "total_amount": 245,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 04:59:46"
+  },
+  {
+    "order_code": "VS832971",
+    "customer_name": "AAKASH",
+    "customer_phone": "Not provided",
+    "items_display": "4-Scoop Party Box (Belgian Dark Chocolate, Madagascar Vanilla Bean, Alphonso Mango Sorbet, Royal Kesar Pista) (x1)",
+    "total_amount": 549,
+    "payment_method": "UPI",
+    "channel": "Website",
+    "created_at": "2026-12-07 04:56:15"
+  }
+];
+  const DEFAULT_CATERING = [
+  {
+    "name": "AKASH",
+    "phone": "976543210",
+    "event_type": "Birthday Party",
+    "event_date": "2026-12-07",
+    "guest_count": 150,
+    "package_name": "Royal Wedding Counter",
+    "notes": "",
+    "channel": "Website",
+    "created_at": "2026-12-07 05:20:46"
+  }
+];
+  const DEFAULT_ENQUIRIES = [
+  {
+    "id": 2,
+    "name": "Akash R",
+    "phone": "6369656715",
+    "message": "i need velvet",
+    "channel": "Website",
+    "created_at": "2026-12-07 04:32:43"
+  },
+  {
+    "id": 1,
+    "name": "AKASH R",
+    "phone": "948173717319",
+    "message": "i need velvet",
+    "channel": "Website",
+    "created_at": "2026-12-05 12:54:23"
+  }
+];
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function cleanPhone(phone) {
+    const digits = String(phone || "").replace(/\D/g, "");
+    if (digits.length === 10) return "91" + digits;
+    if (digits.length === 12 && digits.startsWith("91")) return digits;
+    return PHONE_NUMBER;
+  }
+
+  function isMobileDevice() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
+  }
+
+  function waReplyUrl(phone, msg) {
+    const target = cleanPhone(phone);
+    const encoded = encodeURIComponent(msg);
+    return isMobileDevice()
+      ? `https://wa.me/${target}?text=${encoded}`
+      : `https://web.whatsapp.com/send?phone=${target}&text=${encoded}`;
+  }
+
+  function gmReplyUrl(subject, body) {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL_ADDRESS)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function guaranteeAdminStorage() {
+    let orders = [];
+    let bookings = [];
+    let enquiries = [];
+    try { orders = JSON.parse(localStorage.getItem("velvet_orders") || "[]"); } catch (e) { orders = []; }
+    try { bookings = JSON.parse(localStorage.getItem("velvet_catering") || "[]"); } catch (e) { bookings = []; }
+    try { enquiries = JSON.parse(localStorage.getItem("velvet_enquiries") || "[]"); } catch (e) { enquiries = []; }
+
+    if (!Array.isArray(orders) || orders.length === 0) {
+      orders = [...DEFAULT_ORDERS];
+      localStorage.setItem("velvet_orders", JSON.stringify(orders));
+    }
+    if (!Array.isArray(bookings) || bookings.length === 0) {
+      bookings = [...DEFAULT_CATERING];
+      localStorage.setItem("velvet_catering", JSON.stringify(bookings));
+    }
+    if (!Array.isArray(enquiries) || enquiries.length === 0) {
+      enquiries = [...DEFAULT_ENQUIRIES];
+      localStorage.setItem("velvet_enquiries", JSON.stringify(enquiries));
+    }
+    return { orders, bookings, enquiries };
+  }
+
+  function renderAdminDashboard() {
+    const { orders, bookings, enquiries } = guaranteeAdminStorage();
+    const totalRevenue = orders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+    document.getElementById("statOrders").textContent = orders.length;
+    document.getElementById("statRevenue").textContent = `₹ ${totalRevenue}`;
+    document.getElementById("statEnquiries").textContent = enquiries.length;
+    document.getElementById("statBookings").textContent = bookings.length;
+
+    document.getElementById("enquiriesBody").innerHTML = enquiries.map(e => `<tr>
+      <td><b>#${esc(e.id)}</b></td>
+      <td>${esc(e.name)}</td>
+      <td>${esc(e.phone)}</td>
+      <td>${esc(e.message)}</td>
+      <td><span class="badge-ch">${esc(e.channel || "Website")}</span></td>
+      <td>${esc(e.created_at)}</td>
+      <td>
+        <div class="reply-links">
+          <a class="mini-link mini-wa" target="_blank" rel="noopener" href="${waReplyUrl(e.phone, `Hi ${e.name}, thanks for contacting Velvet Scoop! Regarding your query: "${e.message}"`)}">WhatsApp</a>
+          <a class="mini-link mini-gm" target="_blank" rel="noopener" href="${gmReplyUrl(`Velvet Scoop Enquiry #${e.id} - ${e.name}`, `Customer: ${e.name}\nPhone: ${e.phone}\nQuery: ${e.message}`)}">Gmail</a>
+        </div>
+      </td>
+    </tr>`).join("");
+
+    document.getElementById("ordersBody").innerHTML = orders.map(o => `<tr>
+      <td><b>${esc(o.order_code)}</b></td>
+      <td>${esc(o.customer_name)}</td>
+      <td>${esc(o.customer_phone)}</td>
+      <td>${esc(o.items_display)}</td>
+      <td><b>₹${esc(o.total_amount)}</b></td>
+      <td><span class="badge">${esc(o.payment_method || "UPI")}</span></td>
+      <td><span class="badge-ch">${esc(o.channel || "Website")}</span></td>
+      <td>
+        <div class="reply-links">
+          <a class="mini-link mini-wa" target="_blank" rel="noopener" href="${waReplyUrl(o.customer_phone, `Hi ${o.customer_name}, your Velvet Scoop order #${o.order_code} (₹${o.total_amount}) is confirmed!`)}">WhatsApp</a>
+          <a class="mini-link mini-gm" target="_blank" rel="noopener" href="${gmReplyUrl(`Order #${o.order_code} - ${o.customer_name}`, `Order Code: ${o.order_code}\nCustomer: ${o.customer_name}\nPhone: ${o.customer_phone}\nItems: ${o.items_display}\nTotal: ₹${o.total_amount}`)}">Gmail</a>
+        </div>
+      </td>
+    </tr>`).join("");
+
+    document.getElementById("bookingsBody").innerHTML = bookings.map(b => `<tr>
+      <td>${esc(b.name)}</td>
+      <td>${esc(b.phone)}</td>
+      <td>${esc(b.event_type)}</td>
+      <td>${esc(b.event_date)}</td>
+      <td>${esc(b.guest_count)}</td>
+      <td>${esc(b.package_name)}</td>
+      <td><span class="badge-ch">${esc(b.channel || "Website")}</span></td>
+      <td>
+        <div class="reply-links">
+          <a class="mini-link mini-wa" target="_blank" rel="noopener" href="${waReplyUrl(b.phone, `Hi ${b.name}, we received your Velvet Scoop ${b.package_name} booking for ${b.event_type} on ${b.event_date}.`)}">WhatsApp</a>
+          <a class="mini-link mini-gm" target="_blank" rel="noopener" href="${gmReplyUrl(`Catering Booking - ${b.name} (${b.event_date})`, `Name: ${b.name}\nPhone: ${b.phone}\nEvent: ${b.event_type}\nDate: ${b.event_date}\nGuests: ${b.guest_count}\nPackage: ${b.package_name}\nNotes: ${b.notes || ""}`)}">Gmail</a>
+        </div>
+      </td>
+    </tr>`).join("");
+  }
+
+  function showDashboard() {
+    document.getElementById("adminLoginScreen").style.display = "none";
+    document.getElementById("adminDashboardWrap").style.display = "block";
+    renderAdminDashboard();
+  }
+
+  function unlockAdmin(e) {
+    e.preventDefault();
+    const pin = document.getElementById("adminPinInput").value.trim();
+    if (pin === ADMIN_PIN) {
+      sessionStorage.setItem("velvet_admin_unlocked", "1");
+      document.getElementById("loginErr").style.display = "none";
+      showDashboard();
+    } else {
+      document.getElementById("loginErr").style.display = "block";
+    }
+  }
+
+  function lockAdmin() {
+    sessionStorage.removeItem("velvet_admin_unlocked");
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminDashboardWrap").style.display = "none";
+    document.getElementById("adminLoginScreen").style.display = "flex";
+  }
+
+  function resetDemoData() {
+    localStorage.setItem("velvet_orders", JSON.stringify(DEFAULT_ORDERS));
+    localStorage.setItem("velvet_catering", JSON.stringify(DEFAULT_CATERING));
+    localStorage.setItem("velvet_enquiries", JSON.stringify(DEFAULT_ENQUIRIES));
+    localStorage.setItem("velvet_db_migrated_final", "1");
+    renderAdminDashboard();
+  }
+
+  window.addEventListener("storage", function() {
+    if (document.getElementById("adminDashboardWrap").style.display !== "none") {
+      renderAdminDashboard();
+    }
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("pin") === ADMIN_PIN || sessionStorage.getItem("velvet_admin_unlocked") === "1") {
+    sessionStorage.setItem("velvet_admin_unlocked", "1");
+    showDashboard();
+  }
+</script>
+</body>
+</html>
